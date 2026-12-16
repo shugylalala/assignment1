@@ -89,9 +89,9 @@ x86-64 `MOV` cannot take two memory operands, so values go memory â†’ register â
 | signed_result | -29 | -29 |
 
 ### Screenshots
-![Registers after loading](docs/screenshots/registers_load.png)
-![Stored values in memory](docs/screenshots/memory_values.png)
-![Arithmetic results](docs/screenshots/arithmetic_results.png)
+![Registers after loading](<docs/screenshots/Screenshot 2026-12-16 at 16.59.XX.png>)
+![Stored values in memory](<docs/screenshots/Screenshot 2026-12-16 at 17.01.XX.png>)
+![Arithmetic results](<docs/screenshots/Screenshot 2026-12-16 at 20.19.XX.png>)
 
 ## E. Instructions to Assemble and Run
 1. Install SASM (it includes NASM).
