@@ -13,7 +13,7 @@ Implemented: data declarations (`db`, `dw`, `dd`, `dq`, `equ`), loading with `MO
 - `.text` holds the instructions.
 - `global main` makes the label `main` visible to the linker; `main:` is where execution of our code begins. `ret` returns to the C runtime that called it.
 
-Registers are small, very fast storage inside the CPU. Memory is much larger but slower, and is accessed by address. In NASM, `[name]` means the contents at an address, while `name` alone means the address itself. The program uses `rax`, `rbx`, `rcx`, `rdx`, `r8` and `r9`.
+The program uses .data for initialized variables, .bss for uninitialized storage and .text for instructions. The main label is the entry point, and ret returns control to the runtime.
 
 ## C. Data Representation
 
@@ -29,7 +29,7 @@ Registers are small, very fast storage inside the CPU. Memory is much larger but
 
 Binary: 42 = `00101010`, 0x1234 = `00010010 00110100`, 125 = `01111101`, 8 = `00001000`.
 
-`db`, `dw`, `dd` and `dq` define initialized data of 1, 2, 4 and 8 bytes. A **variable** occupies memory, has an address and can change at run time. A **constant** declared with `equ` is replaced by its value during assembly: it has no address, takes no data memory and cannot change. Here `MULTIPLIER equ 3` is declared as such a constant.
+db, dw, dd and dq allocate 1, 2, 4 and 8 bytes respectively. Here `MULTIPLIER equ 3` is declared as such a constant.
 
 ### Questions
 **1. Binary, decimal, hexadecimal.** They are positional systems with bases 2 (digits 0–1), 10 (0–9) and 16 (0–9, A–F). One hex digit equals exactly 4 bits, so hex is a compact way to write binary.
@@ -102,6 +102,6 @@ x86-64 `MOV` cannot take two memory operands, so values go memory → register �
 6. Enable **Show registers** and **Show memory**, and add the variable names with the matching size (b, w, d, q).
 
 ## F. Reflection
-This assignment showed me how a program works below the level of a high-level language. In assembly every step is explicit: a value is loaded from memory into a register, an instruction processes it, and the result is stored back. The operand size must also match the data, otherwise neighbouring bytes can be read or overwritten.
-
-The points that needed the most care were preparing `RDX` before `DIV`, choosing register parts such as `al` or `ecx`, and reading negative numbers in hexadecimal. In a high-level language the compiler handles types, register allocation and these details, while in assembly the programmer is responsible for them.
+This assignment helped me understand how programs work at a low level. In assembly, every operation is explicit: values are loaded into registers, processed and stored back in memory.
+The most challenging parts were preparing RDX before division, selecting the correct register sizes and understanding negative numbers in hexadecimal.
+Assembly requires careful control of data sizes, registers and memory operations
