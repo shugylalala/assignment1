@@ -5,7 +5,7 @@ This assignment covers assembly basics, data representation and NASM syntax. The
 
 Implemented: data declarations (`db`, `dw`, `dd`, `dq`, `equ`), loading with `MOV`/`MOVZX`, storing into `.bss`, addition, subtraction, multiplication, unsigned division and signed addition. There is no input or output; results are checked in the debugger.
 
-## B. Environment and Program Structure
+
 **Environment:** SASM IDE, NASM assembler, x64 mode, Intel (NASM) syntax.
 
 - `.data` holds initialized variables.
@@ -56,7 +56,7 @@ Binary: 42 = `00101010`, 0x1234 = `00010010 00110100`, 125 = `01111101`, 8 = `00
 
 **10. Instruction pointer and general-purpose registers.** `RIP` holds the address of the next instruction. The CPU fetches it, advances `RIP`, decodes and executes. Jumps, calls and returns change `RIP`. General-purpose registers hold operands, addresses and results.
 
-## D. Implementation and Results
+
 
 ### Data transfer
 - `movzx rax, byte [byte_value]` and `movzx rbx, word [word_value]` load with zero extension.
